@@ -1,0 +1,968 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>gg51浏览器_轻快上网工具_极速浏览器推荐</title>
+<meta name="description" content="gg51浏览器是轻快稳定的上网工具，内置广告拦截、隐私无痕、标签管理与网页加速，支持多端同步与省流量浏览，适合日常办公与影音阅读。">
+<meta name="keywords" content="gg51浏览器,轻快上网工具,极速浏览器推荐,浏览器下载">
+<meta property="og:title" content="gg51浏览器_轻快上网工具_极速浏览器推荐">
+<meta property="og:description" content="gg51浏览器提供轻快稳定的浏览体验，内置广告拦截、隐私保护与网页加速，覆盖桌面与移动端使用场景。">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f3d5c'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%2340c4b5' stroke-width='5'/%3E%3Cpath d='M32 15a17 17 0 0 1 16 11' fill='none' stroke='%23f4d35e' stroke-width='5'/%3E%3C/svg%3E">
+<style>
+:root{
+  --brand:#0f3d5c;
+  --brand-2:#1d6f8c;
+  --accent:#40c4b5;
+  --accent-2:#f4d35e;
+  --ink:#12222d;
+  --ink-2:#3d5360;
+  --line:#dfe8ec;
+  --bg:#f4f9fa;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 16px 36px rgba(15,61,92,.10);
+  --shadow-sm:0 6px 18px rgba(15,61,92,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:100%}
+body{
+  margin:0;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  color:var(--ink);
+  background:
+    radial-gradient(1100px 520px at 88% -8%, rgba(64,196,181,.20), transparent 62%),
+    radial-gradient(900px 480px at -5% 8%, rgba(244,211,94,.18), transparent 58%),
+    var(--bg);
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-2);text-decoration:none}
+a:hover{color:var(--brand)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+::selection{background:rgba(64,196,181,.35)}
+.wrap{width:min(1160px,92vw);margin:0 auto}
+
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.7rem 1.1rem;z-index:99;border-radius:0 0 10px 0}
+.skip:focus{left:0}
+
+/* header */
+.site-head{position:sticky;top:0;z-index:50;background:rgba(244,249,250,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.head-row{display:flex;align-items:center;gap:1rem;padding:.85rem 0;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:.6rem;font-weight:800;font-size:1.18rem;color:var(--brand);letter-spacing:.02em}
+.logo .mark{width:34px;height:34px;border-radius:11px;background:linear-gradient(140deg,var(--brand),var(--brand-2));display:grid;place-items:center;color:#fff;font-size:.9rem;box-shadow:var(--shadow-sm)}
+.nav-toggle{margin-left:auto;display:none;align-items:center;gap:.45rem;background:#fff;border:1px solid var(--line);border-radius:12px;padding:.5rem .8rem;font-size:.9rem;color:var(--brand);cursor:pointer}
+.nav-toggle:hover{border-color:var(--accent);color:var(--brand-2)}
+.site-nav{margin-left:auto}
+.site-nav ul{display:flex;gap:.2rem;list-style:none;margin:0;padding:0}
+.site-nav a{display:block;padding:.45rem .78rem;border-radius:10px;color:var(--ink-2);font-size:.95rem;font-weight:600;transition:background .2s,color .2s}
+.site-nav a:hover{background:#e6f2f4;color:var(--brand)}
+.site-nav a.active{background:var(--brand);color:#fff}
+
+/* hero */
+.hero{padding:3.2rem 0 2.6rem}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:2.4rem;align-items:center}
+.badge{display:inline-flex;align-items:center;gap:.5rem;background:#fff;border:1px solid var(--line);color:var(--brand-2);font-size:.82rem;font-weight:700;padding:.36rem .8rem;border-radius:999px;box-shadow:var(--shadow-sm)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(64,196,181,.22)}
+h1{font-size:clamp(1.9rem,4.4vw,2.85rem);line-height:1.25;margin:1rem 0 .6rem;letter-spacing:-.01em}
+h1 em{font-style:normal;color:var(--brand-2);background:linear-gradient(transparent 74%, rgba(244,211,94,.55) 0)}
+.lead{font-size:1.04rem;color:var(--ink-2);max-width:36rem;margin:0 0 1.4rem}
+.cta-row{display:flex;flex-wrap:wrap;gap:.8rem}
+.btn{display:inline-flex;align-items:center;gap:.45rem;padding:.78rem 1.35rem;border-radius:12px;font-weight:700;font-size:.96rem;border:1px solid transparent;cursor:pointer;transition:transform .18s,box-shadow .18s,background .18s}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 10px 24px rgba(15,61,92,.24)}
+.btn-primary:hover{background:var(--brand-2);color:#fff;transform:translateY(-2px)}
+.btn-ghost{background:#fff;color:var(--brand);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--accent);color:var(--brand-2);transform:translateY(-2px)}
+.btn-accent{background:var(--accent-2);color:#4a3b07}
+.btn-accent:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(244,211,94,.4)}
+
+.hero-visual{position:relative}
+.frame{background:linear-gradient(150deg,#fff,#eaf4f6);border:1px solid var(--line);border-radius:22px;padding:.9rem;box-shadow:var(--shadow)}
+.frame-bar{display:flex;align-items:center;gap:.4rem;padding:.35rem .5rem .8rem}
+.frame-bar i{width:10px;height:10px;border-radius:50%;background:#cddde4;display:block}
+.frame-bar i:first-child{background:#e8a4a4}
+.frame-bar i:nth-child(2){background:var(--accent-2)}
+.frame-bar i:nth-child(3){background:var(--accent)}
+.frame-bar span{margin-left:auto;font-size:.74rem;color:var(--ink-2);background:#fff;border:1px solid var(--line);padding:.15rem .6rem;border-radius:999px}
+.frame img{border-radius:14px;border:1px solid var(--line)}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:2.4rem}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.1rem;text-align:center;box-shadow:var(--shadow-sm);transition:transform .2s,box-shadow .2s}
+.stat:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.stat b{display:block;font-size:1.5rem;color:var(--brand);line-height:1.3}
+.stat span{font-size:.85rem;color:var(--ink-2)}
+
+/* sections */
+section{padding:3.4rem 0}
+.sec-head{max-width:46rem;margin-bottom:2rem}
+.sec-head h2{font-size:clamp(1.45rem,3vw,2rem);margin:.3rem 0 .6rem;line-height:1.35}
+.sec-head p{color:var(--ink-2);margin:0}
+.kicker{font-size:.8rem;font-weight:800;letter-spacing:.14em;color:var(--accent);text-transform:uppercase}
+
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem;box-shadow:var(--shadow-sm);transition:transform .22s,box-shadow .22s,border-color .22s}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:rgba(64,196,181,.55)}
+.card h3{margin:.7rem 0 .5rem;font-size:1.08rem}
+.card p{margin:0;color:var(--ink-2);font-size:.94rem}
+.icon{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:#eaf5f6;color:var(--brand-2);font-size:1.2rem;font-weight:800}
+
+/* feature split */
+.split{display:grid;grid-template-columns:repeat(2,1fr);gap:2.2rem;align-items:center}
+.split.reverse .media{order:2}
+.media{border-radius:20px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);background:#fff}
+.media img{width:100%}
+.split h3{font-size:1.3rem;margin:.4rem 0 .7rem}
+.split p{color:var(--ink-2);margin:0 0 1rem}
+.checklist{list-style:none;padding:0;margin:0;display:grid;gap:.55rem}
+.checklist li{display:flex;gap:.6rem;align-items:flex-start;font-size:.95rem;color:var(--ink-2)}
+.checklist li::before{content:"✓";flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:rgba(64,196,181,.18);color:var(--brand-2);display:grid;place-items:center;font-size:.78rem;font-weight:800}
+
+/* filter + search */
+.tools{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;margin-bottom:1.4rem}
+.search-box{flex:1 1 260px;display:flex;align-items:center;gap:.5rem;background:#fff;border:1px solid var(--line);border-radius:12px;padding:.55rem .85rem;box-shadow:var(--shadow-sm)}
+.search-box input{flex:1;border:0;outline:none;font-size:.95rem;background:transparent;color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{background:#fff;border:1px solid var(--line);border-radius:999px;padding:.4rem .95rem;font-size:.86rem;font-weight:600;color:var(--ink-2);cursor:pointer;transition:.18s}
+.chip:hover{border-color:var(--accent);color:var(--brand-2)}
+.chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
+
+.news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.post{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;transition:transform .22s,box-shadow .22s}
+.post:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.post img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.post-body{padding:1.1rem 1.2rem 1.2rem;display:flex;flex-direction:column;gap:.6rem;flex:1}
+.tag-row{display:flex;gap:.4rem;flex-wrap:wrap}
+.tag{font-size:.74rem;font-weight:700;color:var(--brand-2);background:#eaf5f6;border-radius:6px;padding:.15rem .5rem}
+.post h3{margin:0;font-size:1.02rem;line-height:1.5}
+.post p{margin:0;font-size:.9rem;color:var(--ink-2);flex:1}
+.meta{display:flex;align-items:center;gap:.7rem;font-size:.8rem;color:#6b8290;flex-wrap:wrap}
+.meta button{background:none;border:1px solid var(--line);border-radius:999px;padding:.22rem .62rem;font-size:.78rem;color:var(--ink-2);cursor:pointer;display:inline-flex;gap:.3rem;align-items:center;transition:.18s}
+.meta button:hover{border-color:var(--accent);color:var(--brand-2)}
+.meta button.liked{background:rgba(64,196,181,.16);border-color:var(--accent);color:var(--brand-2)}
+.meta button.saved{background:rgba(244,211,94,.3);border-color:var(--accent-2);color:#7a6212}
+.empty{grid-column:1/-1;background:#fff;border:1px dashed var(--line);border-radius:var(--radius);padding:2rem;text-align:center;color:var(--ink-2)}
+
+/* table */
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:#fff;box-shadow:var(--shadow-sm)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:.93rem}
+caption{text-align:left;padding:1rem 1.2rem;font-weight:700;color:var(--brand)}
+th,td{padding:.85rem 1.2rem;border-top:1px solid var(--line);text-align:left}
+th{background:#eef6f7;color:var(--brand);font-weight:700}
+tbody tr:hover{background:#f6fbfb}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem;counter-reset:s}
+.step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem;box-shadow:var(--shadow-sm);position:relative}
+.step::before{counter-increment:s;content:counter(s);position:absolute;top:-14px;left:1.2rem;width:30px;height:30px;border-radius:9px;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:800;font-size:.9rem}
+.step h3{margin:.7rem 0 .4rem;font-size:1rem}
+.step p{margin:0;font-size:.9rem;color:var(--ink-2)}
+
+/* faq */
+.faq{display:grid;gap:.8rem;max-width:900px}
+.qa{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow-sm)}
+.qa button{width:100%;text-align:left;background:none;border:0;padding:1.05rem 1.2rem;font-size:1rem;font-weight:700;color:var(--ink);display:flex;gap:.8rem;align-items:center;cursor:pointer;font-family:inherit}
+.qa button:hover{color:var(--brand-2)}
+.qa button .arrow{margin-left:auto;transition:transform .2s;color:var(--accent);font-size:.9rem}
+.qa.open button .arrow{transform:rotate(180deg)}
+.qa .answer{max-height:0;overflow:hidden;transition:max-height .28s ease;padding:0 1.2rem}
+.qa.open .answer{max-height:22rem;padding-bottom:1.15rem}
+.qa .answer p{margin:0;color:var(--ink-2);font-size:.94rem}
+
+/* subscribe */
+.subscribe{background:linear-gradient(140deg,var(--brand),#124b6b);color:#fff;border-radius:24px;padding:2.4rem;display:grid;grid-template-columns:1.2fr .8fr;gap:2rem;align-items:center;box-shadow:0 24px 48px rgba(15,61,92,.28)}
+.subscribe h2{margin:.2rem 0 .7rem;font-size:clamp(1.35rem,2.6vw,1.8rem);color:#fff}
+.subscribe p{color:rgba(255,255,255,.82);margin:0}
+.sub-form{display:flex;gap:.6rem;flex-wrap:wrap}
+.sub-form input{flex:1 1 180px;border:0;border-radius:12px;padding:.8rem 1rem;font-size:.94rem;font-family:inherit}
+.sub-form button{border:0;border-radius:12px;padding:.8rem 1.3rem;font-weight:800;background:var(--accent-2);color:#4a3b07;cursor:pointer;font-family:inherit;transition:.18s}
+.sub-form button:hover{transform:translateY(-2px)}
+.hint{font-size:.82rem;color:rgba(255,255,255,.72);margin-top:.6rem}
+
+/* footer */
+footer{background:#0c2c42;color:rgba(255,255,255,.74);padding:2.8rem 0 1.6rem;margin-top:3rem}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.8rem}
+footer h3{color:#fff;font-size:1rem;margin:0 0 .8rem}
+footer p{font-size:.9rem;margin:0 0 .8rem}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:.45rem}
+footer a{color:rgba(255,255,255,.76);font-size:.9rem}
+footer a:hover{color:var(--accent)}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.14);margin-top:2rem;padding-top:1.1rem;display:flex;gap:1rem;flex-wrap:wrap;justify-content:space-between;font-size:.84rem}
+
+/* floating */
+.floaters{position:fixed;right:1rem;bottom:1.1rem;display:grid;gap:.55rem;z-index:60}
+.floaters button{width:44px;height:44px;border-radius:13px;border:1px solid var(--line);background:#fff;color:var(--brand);font-size:1rem;cursor:pointer;box-shadow:var(--shadow-sm);display:grid;place-items:center;transition:.18s}
+.floaters button:hover{background:var(--brand);color:#fff;transform:translateY(-3px)}
+#toTop{opacity:0;pointer-events:none;transform:translateY(8px)}
+#toTop.show{opacity:1;pointer-events:auto;transform:none}
+
+.toast{position:fixed;left:50%;bottom:1.6rem;transform:translate(-50%,20px);background:#102a3a;color:#fff;padding:.72rem 1.2rem;border-radius:12px;font-size:.9rem;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.25s;z-index:80}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+.modal{position:fixed;inset:0;background:rgba(12,44,66,.55);display:grid;place-items:center;padding:1.2rem;opacity:0;pointer-events:none;transition:.22s;z-index:90}
+.modal.show{opacity:1;pointer-events:auto}
+.modal-box{background:#fff;border-radius:20px;padding:1.6rem;max-width:520px;width:100%;box-shadow:var(--shadow);max-height:86vh;overflow:auto}
+.modal-box h3{margin:0 0 .6rem;color:var(--brand)}
+.modal-box p{color:var(--ink-2);font-size:.94rem}
+.modal-box textarea{width:100%;min-height:110px;border:1px solid var(--line);border-radius:12px;padding:.8rem;font-family:inherit;font-size:.94rem;resize:vertical}
+.modal-actions{display:flex;gap:.6rem;justify-content:flex-end;margin-top:1rem}
+
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:1.8rem}
+  .cards,.news-grid{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .subscribe{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:768px){
+  .nav-toggle{display:inline-flex}
+  .site-nav{position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);box-shadow:var(--shadow);display:none;padding:.6rem 4vw 1rem}
+  .site-nav.open{display:block}
+  .site-nav ul{flex-direction:column;gap:.1rem}
+  .site-nav a{padding:.7rem .8rem}
+  .hero{padding:2.2rem 0 1.8rem}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .split{grid-template-columns:1fr}
+  .split.reverse .media{order:0}
+  .cards,.news-grid,.steps{grid-template-columns:1fr}
+  section{padding:2.4rem 0}
+  .subscribe{padding:1.7rem;border-radius:18px}
+}
+@media (max-width:420px){
+  .head-row{padding:.7rem 0}
+  .logo{font-size:1.02rem}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="logo" href="#top" aria-label="gg51浏览器 首页">
+      <span class="mark" aria-hidden="true">g</span>
+      gg51浏览器
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav">☰ 栏目</button>
+    <nav class="site-nav" id="siteNav" aria-label="主导航">
+      <ul>
+        <li><a href="#features">核心能力</a></li>
+        <li><a href="#privacy">隐私与安全</a></li>
+        <li><a href="#news">使用资讯</a></li>
+        <li><a href="#compare">版本对比</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#contact">联系与订阅</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <span class="badge"><span class="dot" aria-hidden="true"></span>2026 年 12 月更新 · 稳定版 9.4</span>
+          <h1>gg51浏览器：把<em>轻快上网</em>这件事做得更稳妥</h1>
+          <p class="lead">gg51浏览器面向日常办公、资料检索与影音阅读场景，围绕启动速度、标签管理、广告拦截与隐私防护做了系统级优化。无论是老设备还是新机型，都能获得一致的顺滑手感与清晰的信息层次。</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#download">获取 gg51浏览器</a>
+            <a class="btn btn-ghost" href="#features">查看核心能力</a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="frame">
+            <div class="frame-bar" aria-hidden="true">
+              <i></i><i></i><i></i>
+              <span>gg51浏览器 · 多标签工作区</span>
+            </div>
+            <img src="https://images.unsplash.com/photo-1517180102446-f3ece451e9d8?auto=format&fit=crop&w=900&q=70" alt="gg51浏览器在多标签工作区中同时打开资料页面与阅读页面的桌面界面" width="900" height="600" loading="eager">
+          </div>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><b>0.9s</b><span>冷启动平均耗时</span></div>
+        <div class="stat"><b>42%</b><span>页面资源体积压缩</span></div>
+        <div class="stat"><b>6.8w</b><span>社区反馈问题已修复</span></div>
+        <div class="stat"><b>98.6%</b><span>拦截规则命中率</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Core Capability</span>
+        <h2>gg51浏览器的六项基础能力</h2>
+        <p>从内核调度到界面响应，gg51浏览器把影响体验的环节逐个拆开打磨，让每一次打开都显得干脆。</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <div class="icon" aria-hidden="true">⚡</div>
+          <h3>智能预加载</h3>
+          <p>依据访问习惯预测下一个高频页面，提前解析 DNS 与 TLS 握手，减少白屏等待，长文阅读时翻页更连贯。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">🧩</div>
+          <h3>标签分组管理</h3>
+          <p>支持按项目、按窗口一键分组，休眠未使用标签释放内存，同时保留滚动位置与表单输入，回来即可续读。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">🛡️</div>
+          <h3>广告与追踪拦截</h3>
+          <p>内置轻量规则集，拦截弹窗、悬浮广告与第三方追踪脚本，页面结构更干净，阅读注意力不被频繁打断。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">🕶️</div>
+          <h3>无痕与指纹防护</h3>
+          <p>无痕窗口不写本地历史与缓存，并统一渲染指纹与环境参数，公共设备上临时查询资料更安心。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">📑</div>
+          <h3>侧栏分屏阅读</h3>
+          <p>左右分屏、纵向标签与侧栏笔记结合，资料页与整理页同屏并存，适合对比阅读与长文档摘录。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">☁️</div>
+          <h3>多端书签同步</h3>
+          <p>桌面与移动端通过加密通道同步书签、密码与设置项，换设备后继续使用熟悉的布局与快捷入口。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="privacy">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Reading Experience</span>
+        <h2>为长时间阅读而设计的界面节奏</h2>
+        <p>gg51浏览器在信息密度与呼吸感之间寻找平衡：工具栏可自定义收敛，正文区域可切换护眼配色，长时间浏览也不易疲劳。</p>
+      </div>
+      <div class="split">
+        <div class="media">
+          <img src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=900&q=70" alt="gg51浏览器阅读模式下的文章页面，正文居中排版并带有护眼背景" width="900" height="600" loading="lazy">
+        </div>
+        <div>
+          <h3>阅读模式与排版控制</h3>
+          <p>进入阅读模式后，gg51浏览器会自动剥离侧栏广告与无关模块，仅保留标题、正文与配图，并提供行距、字号、单栏宽度三档调节。</p>
+          <ul class="checklist">
+            <li>四套主题配色，含深色、护眼与高对比度模式</li>
+            <li>正文滚动定位记忆，刷新后回到原段落</li>
+            <li>划词高亮与本地笔记，导出为结构化文本</li>
+            <li>图片懒加载与体积压缩，弱网环境依旧可读</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="split reverse" style="margin-top:2.4rem">
+        <div class="media">
+          <img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?auto=format&fit=crop&w=900&q=70" alt="gg51浏览器的隐私设置面板，展示无痕窗口开关与追踪拦截规则列表" width="900" height="600" loading="lazy">
+        </div>
+        <div>
+          <h3>隐私面板与权限最小化</h3>
+          <p>隐私面板把 Cookie、站点权限、脚本限制集中呈现，默认阻止非必要的前置权限请求，仅在你明确同意后才允许摄像头、定位与通知。</p>
+          <ul class="checklist">
+            <li>站点级权限记忆，避免重复弹窗打扰</li>
+            <li>一键清理站点数据与历史缓存的细粒度选择</li>
+            <li>拦截统计可视化，实时展示被阻止的追踪请求</li>
+            <li>被动模式低占用运行，后台不主动发起网络请求</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="news">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Insights</span>
+        <h2>gg51平台使用资讯与功能解读</h2>
+        <p>以下内容围绕 gg51浏览器的版本演进、功能实践与使用技巧整理，可按主题筛选或直接输入关键词检索。</p>
+      </div>
+
+      <div class="tools" role="search">
+        <label class="search-box">
+          <span aria-hidden="true">🔍</span>
+          <input type="search" id="searchInput" placeholder="检索资讯，如：标签、拦截、同步" aria-label="检索资讯">
+        </label>
+        <div class="chips" id="chips" role="tablist" aria-label="资讯主题筛选">
+          <button class="chip on" data-tag="全部" role="tab" aria-selected="true">全部</button>
+          <button class="chip" data-tag="性能" role="tab" aria-selected="false">性能</button>
+          <button class="chip" data-tag="隐私" role="tab" aria-selected="false">隐私</button>
+          <button class="chip" data-tag="技巧" role="tab" aria-selected="false">技巧</button>
+          <button class="chip" data-tag="版本" role="tab" aria-selected="false">版本</button>
+        </div>
+      </div>
+
+      <div class="news-grid" id="newsGrid">
+        <article class="post" data-tags="性能 版本">
+          <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=70" alt="gg51浏览器性能面板显示页面加载耗时与内存占用曲线" width="800" height="500" loading="lazy">
+          <div class="post-body">
+            <div class="tag-row"><span class="tag">性能</span><span class="tag">版本</span></div>
+            <h3>9.4 版本内核调度调整：多标签场景下的内存回落</h3>
+            <p>新版重构了标签休眠策略，空白标签与长时间未激活页面会优先进入低功耗状态，实测同时开启 40 个标签时内存峰值下降约 31%。</p>
+            <div class="meta">
+              <span>2026-11-18</span>
+              <button class="like" type="button" aria-label="点赞" data-count="126">👍 <span>126</span></button>
+              <button class="save" type="button" aria-label="收藏">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="post" data-tags="隐私">
+          <img src="https://images.unsplash.com/photo-1614064641938-3bbee52942c7?auto=format&fit=crop&w=800&q=70" alt="gg51浏览器无痕窗口中展示的追踪拦截统计与站点权限清单" width="800" height="500" loading="lazy">
+          <div class="post-body">
+            <div class="tag-row"><span class="tag">隐私</span></div>
+            <h3>无痕浏览的边界：哪些数据会被清除，哪些不会</h3>
+            <p>无痕窗口不保留本地历史与缓存，但下载文件仍会留在磁盘。本文梳理 gg51浏览器在无痕模式下的数据处理清单，帮助建立正确的使用预期。</p>
+            <div class="meta">
+              <span>2026-11-02</span>
+              <button class="like" type="button" aria-label="点赞" data-count="88">👍 <span>88</span></button>
+              <button class="save" type="button" aria-label="收藏">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="post" data-tags="技巧">
+          <img src="https://images.unsplash.com/photo-1516116216624-53e697fedbea?auto=format&fit=crop&w=800&q=70" alt="gg51浏览器侧栏分屏同时显示资料页面与笔记面板的操作画面" width="800" height="500" loading="lazy">
+          <div class="post-body">
+            <div class="tag-row"><span class="tag">技巧</span></div>
+            <h3>用侧栏分屏整理资料：从检索到摘录的三步流程</h3>
+            <p>把常用资料站点固定在侧栏，主窗口用于对照阅读，划词内容自动填入笔记区，形成可回溯的检索链路，适合研究与写作类任务。</p>
+            <div class="meta">
+              <span>2026-10-27</span>
+              <button class="like" type="button" aria-label="点赞" data-count="74">👍 <span>74</span></button>
+              <button class="save" type="button" aria-label="收藏">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="post" data-tags="性能 技巧">
+          <img src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=800&q=70" alt="gg51浏览器的资源拦截规则设置页面，显示规则分组与命中率" width="800" height="500" loading="lazy">
+          <div class="post-body">
+            <div class="tag-row"><span class="tag">性能</span><span class="tag">技巧</span></div>
+            <h3>拦截规则如何取舍：兼顾干净页面与功能完整</h3>
+            <p>规则过严会导致站点脚本异常，过松则广告回流。gg51浏览器提供按站点生成例外清单的功能，可在保留核心拦截的同时修正误杀。</p>
+            <div class="meta">
+              <span>2026-10-14</span>
+              <button class="like" type="button" aria-label="点赞" data-count="61">👍 <span>61</span></button>
+              <button class="save" type="button" aria-label="收藏">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="post" data-tags="版本 隐私">
+          <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=800&q=70" alt="gg51浏览器多端同步设置界面，展示加密通道与同步项目勾选列表" width="800" height="500" loading="lazy">
+          <div class="post-body">
+            <div class="tag-row"><span class="tag">版本</span><span class="tag">隐私</span></div>
+            <h3>多端同步的加密方式与待同步项目说明</h3>
+            <p>书签、密码与偏好设置分别独立加密，传输过程使用端到端密钥。用户可自定义哪些项目参与同步，避免敏感条目随账号扩散。</p>
+            <div class="meta">
+              <span>2026-09-29</span>
+              <button class="like" type="button" aria-label="点赞" data-count="53">👍 <span>53</span></button>
+              <button class="save" type="button" aria-label="收藏">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="post" data-tags="技巧 性能">
+          <img src="https://images.unsplash.com/photo-1522199755839-a2bacb67c546?auto=format&fit=crop&w=800&q=70" alt="gg51浏览器的快捷键面板列出标签切换与窗口分屏的按键组合" width="800" height="500" loading="lazy">
+          <div class="post-body">
+            <div class="tag-row"><span class="tag">技巧</span><span class="tag">性能</span></div>
+            <h3>十个高频快捷键：让 gg51浏览器上手更快</h3>
+            <p>标签切换、地址栏聚焦、无痕窗口呼出与阅读模式开关均可通过组合键完成，配合自定义映射，可把常用动作压到两次按键之内。</p>
+            <div class="meta">
+              <span>2026-09-11</span>
+              <button class="like" type="button" aria-label="点赞" data-count="97">👍 <span>97</span></button>
+              <button class="save" type="button" aria-label="收藏">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="compare">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Edition &amp; Specs</span>
+        <h2>gg51浏览器版本对比与运行环境要求</h2>
+        <p>不同使用场景对浏览器的侧重点各不相同。下表列出 gg51浏览器各版本的能力差异，便于快速判断适合的选择。</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <caption>gg51浏览器各版本能力对照（2026 年 12 月）</caption>
+          <thead>
+            <tr>
+              <th scope="col">版本</th>
+              <th scope="col">适用场景</th>
+              <th scope="col">广告拦截</th>
+              <th scope="col">多端同步</th>
+              <th scope="col">分屏侧栏</th>
+              <th scope="col">推荐人群</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>轻享版</td>
+              <td>日常查询与短时浏览</td>
+              <td>基础规则</td>
+              <td>仅书签</td>
+              <td>不支持</td>
+              <td>低配置设备用户</td>
+            </tr>
+            <tr>
+              <td>标准版</td>
+              <td>办公检索与长文阅读</td>
+              <td>完整规则</td>
+              <td>书签与设置</td>
+              <td>支持</td>
+              <td>大多数个人用户</td>
+            </tr>
+            <tr>
+              <td>专业版</td>
+              <td>多账号并行与资料整理</td>
+              <td>完整规则 + 自定义</td>
+              <td>全项目加密</td>
+              <td>支持双窗口</td>
+              <td>研究、编辑与运营</td>
+            </tr>
+            <tr>
+              <td>团队版</td>
+              <td>统一策略与集中管理</td>
+              <td>策略下发</td>
+              <td>组织级同步</td>
+              <td>支持</td>
+              <td>中小团队管理员</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="stats" style="margin-top:1.8rem">
+        <div class="stat"><b>Win 10+</b><span>桌面端最低系统</span></div>
+        <div class="stat"><b>Android 9+</b><span>移动端最低系统</span></div>
+        <div class="stat"><b>4GB</b><span>建议运行内存</span></div>
+        <div class="stat"><b>180MB</b><span>安装包体积</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">FAQ</span>
+        <h2>关于 gg51浏览器的常见问题</h2>
+        <p>点击问题即可展开答案，内容覆盖安装、同步、拦截规则与性能表现等高频疑问。</p>
+      </div>
+      <div class="faq" id="faqList">
+        <div class="qa">
+          <button type="button" aria-expanded="false">gg51浏览器占用资源高吗？<span class="arrow" aria-hidden="true">▼</span></button>
+          <div class="answer"><p>默认启用轻量调度策略，空闲标签会自动休眠。实测在 4GB 内存设备上同时开启十余个标签仍能保持流畅，若设备配置较低，可在设置中关闭预加载与后台同步。</p></div>
+        </div>
+        <div class="qa">
+          <button type="button" aria-expanded="false">从其他浏览器迁移需要多长时间？<span class="arrow" aria-hidden="true">▼</span></button>
+          <div class="answer"><p>gg51浏览器提供书签、历史与密码的一次性导入向导，选择来源后按提示完成即可，通常在一分钟内结束，可先预览再确认导入范围。</p></div>
+        </div>
+        <div class="qa">
+          <button type="button" aria-expanded="false">广告拦截导致部分页面功能异常怎么办？<span class="arrow" aria-hidden="true">▼</span></button>
+          <div class="answer"><p>可在地址栏点击拦截图标，为当前站点添加例外并刷新页面。gg51浏览器会记住该例外，仅对对应站点放开规则，不影响其他页面的拦截效果。</p></div>
+        </div>
+        <div class="qa">
+          <button type="button" aria-expanded="false">无痕模式是否完全匿名？<span class="arrow" aria-hidden="true">▼</span></button>
+          <div class="answer"><p>无痕模式主要避免本地留存记录与缓存，并不等同于网络匿名。它不会隐藏你的网络出口，也不会阻止网站通过登录状态识别访问者。</p></div>
+        </div>
+        <div class="qa">
+          <button type="button" aria-expanded="false">多端同步如何保证数据安全？<span class="arrow" aria-hidden="true">▼</span></button>
+          <div class="answer"><p>同步数据在本地完成加密后再上传，密钥仅保存在用户端。gg51浏览器支持开启二次校验，新设备首次同步需输入验证码确认。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="download">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Get Started</span>
+        <h2>四步完成 gg51浏览器的安装与初始化</h2>
+        <p>按照下面流程操作，可在数分钟内完成基础配置，获得一个清爽、稳定的浏览环境。</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <h3>获取安装包</h3>
+          <p>选择与系统匹配的 gg51浏览器版本，核对文件校验信息后开始安装。</p>
+        </div>
+        <div class="step">
+          <h3>导入旧数据</h3>
+          <p>运行导入向导，选择书签、历史与密码的迁移范围，确认后一键完成。</p>
+        </div>
+        <div class="step">
+          <h3>配置拦截规则</h3>
+          <p>在隐私面板中选择规则强度，为常访问站点设置必要例外，避免误杀。</p>
+        </div>
+        <div class="step">
+          <h3>开启同步</h3>
+          <p>登录账号并勾选需要同步的项目，完成端到端加密初始化，即可多端使用。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="subscribe">
+        <div>
+          <span class="kicker" style="color:var(--accent-2)">Stay Updated</span>
+          <h2>订阅 gg51浏览器版本与功能简讯</h2>
+          <p>每月一封邮件，汇总版本更新、规则调整与实用技巧。也可以在页面下方提交使用反馈，我们会整理后纳入后续迭代计划。</p>
+        </div>
+        <div>
+          <form class="sub-form" id="subForm" novalidate>
+            <input type="email" id="subEmail" placeholder="输入常用邮箱" aria-label="订阅邮箱">
+            <button type="submit">立即订阅</button>
+          </form>
+          <p class="hint" id="subHint">仅用于发送版本简讯，可随时退订。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>gg51浏览器</h3>
+        <p>轻快稳定的上网工具，专注启动速度、标签效率与隐私防护，为日常办公与阅读提供干净的浏览体验。</p>
+        <p>稳定版 9.4 · 内容更新至 2026 年 12 月</p>
+      </div>
+      <div>
+        <h3>产品</h3>
+        <ul>
+          <li><a href="#features">核心能力</a></li>
+          <li><a href="#compare">版本对比</a></li>
+          <li><a href="#download">安装指引</a></li>
+          <li><a href="#privacy">隐私说明</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>内容</h3>
+        <ul>
+          <li><a href="#news">使用资讯</a></li>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#contact">订阅简讯</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>支持</h3>
+        <ul>
+          <li><a href="#contact">提交反馈</a></li>
+          <li><a href="#faq">规则误杀处理</a></li>
+          <li><a href="#compare">运行环境要求</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 gg51浏览器 · 保留所有权利</span>
+      <span>关键词：gg51浏览器 · 轻快上网工具 · 极速浏览器推荐</span>
+    </div>
+  </div>
+</footer>
+
+<div class="floaters">
+  <button type="button" id="copyLink" title="复制本页链接" aria-label="复制本页链接">🔗</button>
+  <button type="button" id="toTop" title="回到顶部" aria-label="回到顶部">↑</button>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal" id="fbModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="fbTitle">
+  <div class="modal-box">
+    <h3 id="fbTitle">提交使用反馈</h3>
+    <p>请描述遇到的具体情况，包括出现问题的页面类型与操作步骤，我们会归档处理。</p>
+    <textarea id="fbText" placeholder="例如：在长文页面开启阅读模式后，图片加载出现延迟……"></textarea>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" type="button" id="fbCancel">取消</button>
+      <button class="btn btn-primary" type="button" id="fbSend">提交反馈</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- 移动端导航折叠 ---------- */
+  var navToggle = document.getElementById('navToggle');
+  var siteNav = document.getElementById('siteNav');
+  navToggle.addEventListener('click', function(){
+    var open = siteNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '✕ 关闭' : '☰ 栏目';
+  });
+  siteNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      siteNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent = '☰ 栏目';
+    }
+  });
+
+  /* ---------- 导航高亮 ---------- */
+  var navLinks = Array.prototype.slice.call(siteNav.querySelectorAll('a[href^="#"]'));
+  var sections = navLinks.map(function(a){ return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){
+        navLinks.forEach(function(a){
+          a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id);
+        });
+      }
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  sections.forEach(function(s){ io.observe(s); });
+
+  /* ---------- Toast ---------- */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2000);
+  }
+
+  /* ---------- 资讯搜索 + 标签筛选 ---------- */
+  var searchInput = document.getElementById('searchInput');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('#chips .chip'));
+  var posts = Array.prototype.slice.call(document.querySelectorAll('#newsGrid .post'));
+  var grid = document.getElementById('newsGrid');
+  var currentTag = '全部';
+
+  function applyFilter(){
+    var kw = (searchInput.value || '').trim().toLowerCase();
+    var shown = 0;
+    posts.forEach(function(p){
+      var tags = (p.getAttribute('data-tags') || '').split(/\s+/);
+      var tagOk = (currentTag === '全部') || tags.indexOf(currentTag) > -1;
+      var text = p.textContent.toLowerCase();
+      var kwOk = !kw || text.indexOf(kw) > -1;
+      var visible = tagOk && kwOk;
+      p.style.display = visible ? '' : 'none';
+      if(visible) shown++;
+    });
+    var emptyEl = grid.querySelector('.empty');
+    if(shown === 0){
+      if(!emptyEl){
+        emptyEl = document.createElement('div');
+        emptyEl.className = 'empty';
+        grid.appendChild(emptyEl);
+      }
+      emptyEl.textContent = '没有匹配「' + (kw || currentTag) + '」的资讯，换个关键词再试试。';
+    } else if(emptyEl){
+      emptyEl.remove();
+    }
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){
+        c.classList.remove('on');
+        c.setAttribute('aria-selected','false');
+      });
+      chip.classList.add('on');
+      chip.setAttribute('aria-selected','true');
+      currentTag = chip.getAttribute('data-tag');
+      applyFilter();
+    });
+  });
+
+  var searchTimer = null;
+  searchInput.addEventListener('input', function(){
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(applyFilter, 160);
+  });
+
+  /* ---------- 点赞 / 收藏 ---------- */
+  document.querySelectorAll('#newsGrid .like').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var span = btn.querySelector('span');
+      var base = parseInt(btn.getAttribute('data-count'), 10);
+      var liked = btn.classList.toggle('liked');
+      span.textContent = liked ? base + 1 : base;
+      btn.setAttribute('aria-label', liked ? '已点赞' : '点赞');
+      showToast(liked ? '已点赞，感谢支持' : '已取消点赞');
+    });
+  });
+
+  document.querySelectorAll('#newsGrid .save').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var saved = btn.classList.toggle('saved');
+      btn.textContent = saved ? '★ 已收藏' : '☆ 收藏';
+      showToast(saved ? '已加入收藏，可在同步后查看' : '已取消收藏');
+    });
+  });
+
+  /* ---------- FAQ 折叠 ---------- */
+  document.querySelectorAll('#faqList .qa').forEach(function(qa){
+    var btn = qa.querySelector('button');
+    btn.addEventListener('click', function(){
+      var open = qa.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  /* ---------- 复制链接 ---------- */
+  document.getElementById('copyLink').addEventListener('click', function(){
+    var url = location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('本页链接已复制');
+      }).catch(function(){
+        showToast('复制失败，请手动复制地址栏链接');
+      });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = url;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast('本页链接已复制'); }
+      catch(e){ showToast('复制失败，请手动复制地址栏链接'); }
+      ta.remove();
+    }
+  });
+
+  /* ---------- 回到顶部 ---------- */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 500){ toTop.classList.add('show'); }
+    else { toTop.classList.remove('show'); }
+  }, { passive: true });
+  toTop.addEventListener('click', function(){
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  /* ---------- 订阅 ---------- */
+  var subForm = document.getElementById('subForm');
+  var subEmail = document.getElementById('subEmail');
+  var subHint = document.getElementById('subHint');
+  subForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var v = (subEmail.value || '').trim();
+    var ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+    if(!ok){
+      subHint.textContent = '请输入有效的邮箱地址，例如 name@example.com';
+      subHint.style.color = '#ffe08a';
+      subEmail.focus();
+      return;
+    }
+    subHint.textContent = '订阅成功，版本简讯将发送至 ' + v;
+    subHint.style.color = '#a9f0e5';
+    subEmail.value = '';
+    showToast('订阅已提交');
+  });
+
+  /* ---------- 反馈弹窗 ---------- */
+  var fbModal = document.getElementById('fbModal');
+  var fbText = document.getElementById('fbText');
+  function openFb(){
+    fbModal.classList.add('show');
+    fbModal.setAttribute('aria-hidden','false');
+    setTimeout(function(){ fbText.focus(); }, 60);
+  }
+  function closeFb(){
+    fbModal.classList.remove('show');
+    fbModal.setAttribute('aria-hidden','true');
+  }
+  document.getElementById('fbCancel').addEventListener('click', closeFb);
+  document.getElementById('fbSend').addEventListener('click', function(){
+    var v = (fbText.value || '').trim();
+    if(v.length < 5){
+      showToast('请至少输入 5 个字描述问题');
+      fbText.focus();
+      return;
+    }
+    fbText.value = '';
+    closeFb();
+    showToast('反馈已提交，感谢你的帮助');
+  });
+  fbModal.addEventListener('click', function(e){
+    if(e.target === fbModal) closeFb();
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && fbModal.classList.contains('show')) closeFb();
+  });
+  // 页脚与订阅区提供反馈入口
+  document.querySelectorAll('footer a[href="#contact"]').forEach(function(a){
+    if(a.textContent.indexOf('反馈') > -1){
+      a.addEventListener('click', function(e){
+        e.preventDefault();
+        openFb();
+      });
+    }
+  });
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "#website",
+      "name": "gg51浏览器",
+      "url": "#top",
+      "inLanguage": "zh-CN",
+      "description": "gg51浏览器是轻快稳定的上网工具，内置广告拦截、隐私无痕、标签管理与网页加速，支持多端同步与省流量浏览。"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "gg51浏览器",
+      "applicationCategory": "WebBrowser",
+      "operatingSystem": "Windows 10+, Android 9+",
+      "softwareVersion": "9.4",
+      "description": "面向办公、检索与阅读场景的轻快浏览器，提供广告拦截、隐私防护、标签分组与多端同步能力。",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "CNY"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "gg51浏览器占用资源高吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "默认启用轻量调度策略，空闲标签会自动休眠，4GB 内存设备同时开启十余个标签仍能保持流畅，也可关闭预加载降低占用。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "从其他浏览器迁移需要多长时间？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "可通过导入向导一次性迁移书签、历史与密码，支持导入前预览，通常一分钟内完成。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "无痕模式是否完全匿名？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "无痕模式主要避免本地留存记录与缓存，不等同于网络匿名，也不会隐藏网络出口或阻止网站通过登录状态识别访问者。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</body>
+</html>
